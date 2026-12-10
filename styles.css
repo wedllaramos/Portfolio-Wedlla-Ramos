@@ -453,6 +453,29 @@ html {
     gap: 16px;
 }
 
+.stack-projeto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.stack-projeto span {
+    background-color: #f8f2dc;
+    color: #2E3532;
+    border: 1px solid rgba(255, 99, 71, 0.35);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+@media screen and (max-width: 600px) {
+    .stack-projeto {
+        justify-content: center;
+    }
+}
+
 .container-projetos .content-projetos .projeto:nth-child(even) {
     grid-template-areas:
         "titulo titulo"
