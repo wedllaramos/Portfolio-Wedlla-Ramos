@@ -139,15 +139,32 @@
                         <img src="./img/git.png" alt="Ícone de Git">
                         <p>Git</p>
                     </div>
+                    <div>
+                        <img src="./img/logo-axios.png" alt="Ícone de Git">
+                        <p>Axios</p>
+                    </div>
+                    <div>
+                        <img src="./img/logo-mongodb.png" alt="Ícone de Git">
+                        <p>MongoDB</p>
+                    </div>
+                    <div>
+                        <img src="./img/logo-vite.png" alt="Ícone de Git">
+                        <p>Vite</p>
+                    </div>
+                    <div>
+                        <img src="./img/prisma-logo.png" alt="Ícone de Git">
+                        <p>Prisma</p>
+                    </div>
                 </div>
                 <div class="estudos">
                     <h2 class="title">Formação & <span>Estudos</span></h2>
                     <p>Minha jornada acadêmica e prática na área de tecnologia</p>
 
                     <div class="metodos-grid">
-                        <div class="card-estudo">
+                        <!-- CARD 1: FACULDADE DESCOMPLICA (2 CERTIFICADOS) -->
+                        <div class="card-estudo" data-certificados>
                             <img class="logo-curso" src="./img/Descomplica.png" alt="Logo Faculdade Descomplica">
-                            <p><strong>Faculdade Descomplica — Engenharia de Software:</strong> Graduação em andamento,
+                            <p><strong>Faculdade Descomplica – Engenharia de Software:</strong> Graduação em andamento,
                                 construindo base sólida em arquitetura, algoritmos e desenvolvimento de sistemas.</p>
 
                             <div class="progresso-container">
@@ -159,11 +176,46 @@
                                     <div class="barra-preenchimento" style="width: 12.5%;"></div>
                                 </div>
                             </div>
+
+                            <div class="certificados-dica">
+                                <span>Passe o mouse ou clique para ver os certificados (2)</span>
+                                <span class="badge-fixado">Fixado 📌</span>
+                            </div>
+
+                            <div class="certificados-slider" aria-label="Certificados Faculdade Descomplica">
+                                <div class="slider-viewport">
+                                    <button type="button" class="slider-seta prev"
+                                        aria-label="Certificado anterior">&#10094;</button>
+
+                                    <div class="slider-track">
+                                        <div class="slider-item ativo">
+                                            <img src="./img/certificados/Descomplica - User Experience.png"
+                                                alt="Certificado Descomplica 1">
+                                            <p>Certificado Descomplica — 1/2</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/Descomplica -Programing Basics.png"
+                                                alt="Certificado Descomplica 2">
+                                            <p>Certificado Descomplica — 2/2</p>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="slider-seta next"
+                                        aria-label="Próximo certificado">&#10095;</button>
+                                </div>
+
+                                <div class="slider-controles">
+                                    <div class="slider-dots"></div>
+                                    <button type="button" class="btn-fechar-cert"
+                                        aria-label="Fechar certificados">Fechar ✕</button>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="card-estudo">
+                        <!-- CARD 2: DEVCLUB (8 CERTIFICADOS) -->
+                        <div class="card-estudo" data-certificados>
                             <img class="logo-curso" src="./img/devclub.png" alt="Logo DevClub">
-                            <p><strong>DevClub — Formação Full Stack:</strong> Minha base prática vitalícia, focada em
+                            <p><strong>DevClub – Formação Full Stack:</strong> Minha base prática vitalícia, focada em
                                 projetos reais, front-end, back-end e "mão na massa".</p>
 
                             <div class="progresso-container">
@@ -175,9 +227,66 @@
                                     <div class="barra-preenchimento" style="width: 50%;"></div>
                                 </div>
                             </div>
+
+                            <div class="certificados-dica">
+                                <span>Passe o mouse ou clique para ver os certificados (8)</span>
+                                <span class="badge-fixado">Fixado 📌</span>
+                            </div>
+
+                            <div class="certificados-slider" aria-label="Certificados DevClub">
+                                <div class="slider-viewport">
+                                    <button type="button" class="slider-seta prev"
+                                        aria-label="Certificado anterior">&#10094;</button>
+
+                                    <div class="slider-track">
+                                        <div class="slider-item ativo">
+                                            <img src="./img/certificados/Dev Club  - HTML.png" alt="Certificado DevClub 1">
+                                            <p>Certificado DevClub — 1/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/Dev Club - CSS Intermediário.png" alt="Certificado DevClub 2">
+                                            <p>Certificado DevClub — 2/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/Dev Club - CSS Avançado.png" alt="Certificado DevClub 3">
+                                            <p>Certificado DevClub — 3/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/Dev Club - JavaScript.png" alt="Certificado DevClub 4">
+                                            <p>Certificado DevClub — 4/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/Dev Club - JavaScript - Avançado.png" alt="Certificado DevClub 5">
+                                            <p>Certificado DevClub — 5/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/Dev Club - Git & GitHub.png" alt="Certificado DevClub 6">
+                                            <p>Certificado DevClub — 6/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/DevClub - NodeJS.png" alt="Certificado DevClub 7">
+                                            <p>Certificado DevClub — 7/8</p>
+                                        </div>
+                                        <div class="slider-item">
+                                            <img src="./img/certificados/DevClub - React.png" alt="Certificado DevClub 8">
+                                            <p>Certificado DevClub — 8/8</p>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="slider-seta next"
+                                        aria-label="Próximo certificado">&#10095;</button>
+                                </div>
+
+                                <div class="slider-controles">
+                                    <div class="slider-dots"></div>
+                                    <button type="button" class="btn-fechar-cert"
+                                        aria-label="Fechar certificados">Fechar ✕</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
 
 
             </div>
@@ -295,7 +404,8 @@
                             aplicando na prática métodos essenciais de arrays em JavaScript como <code>forEach</code>,
                             <code>map</code>, <code>reduce</code> e <code>filter</code>. O projeto demonstra manipulação
                             dinâmica do DOM, organização de interface e clareza na lógica de processamento de dados no
-                            front-end.</p>
+                            front-end.
+                        </p>
                         <div class="stack-projeto">
                             <span>HTML5</span>
                             <span>CSS3</span>

@@ -385,6 +385,198 @@ html {
     transition: width 0.8s ease;
 }
 
+/* ===== SLIDER DE CERTIFICADOS NOS CARDS DE ESTUDO ===== */
+.card-estudo[data-certificados] {
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-estudo[data-certificados].aberto,
+.card-estudo[data-certificados].fixado {
+    border-color: #ff6347;
+    box-shadow: 0 10px 26px rgba(255, 99, 71, 0.16);
+}
+
+.certificados-dica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed #ddd;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ff6347;
+}
+
+.badge-fixado {
+    display: none;
+    background-color: #ff6347;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.card-estudo.fixado .badge-fixado {
+    display: inline-block;
+}
+
+.certificados-slider {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-top 0.35s ease;
+}
+
+.card-estudo.aberto .certificados-slider,
+.card-estudo.fixado .certificados-slider {
+    max-height: 520px;
+    opacity: 1;
+    margin-top: 18px;
+}
+
+.slider-viewport {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f2dc;
+    border-radius: 14px;
+    padding: 14px 44px;
+}
+
+.slider-track {
+    width: 100%;
+    text-align: center;
+}
+
+.slider-item {
+    display: none;
+    animation: fadeCert 0.3s ease;
+}
+
+.slider-item.ativo {
+    display: block;
+}
+
+@keyframes fadeCert {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.slider-item img {
+    width: 100%;
+    max-height: 290px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    background-color: #fff;
+}
+
+.slider-item p {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2E3532;
+}
+
+.slider-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: #ff6347;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+    z-index: 2;
+}
+
+.slider-seta:hover {
+    background-color: #e4573d;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.slider-seta.prev {
+    left: 8px;
+}
+
+.slider-seta.next {
+    right: 8px;
+}
+
+.slider-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.slider-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.slider-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background-color: #ccc;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.slider-dot.ativo {
+    background-color: #ff6347;
+    transform: scale(1.2);
+}
+
+.btn-fechar-cert {
+    display: none;
+    background-color: transparent;
+    border: 1px solid #ff6347;
+    color: #ff6347;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.card-estudo.fixado .btn-fechar-cert {
+    display: inline-block;
+}
+
+.btn-fechar-cert:hover {
+    background-color: #ff6347;
+    color: #fff;
+}
+
+@media screen and (max-width: 600px) {
+    .slider-viewport {
+        padding: 12px 36px;
+    }
+
+    .slider-item img {
+        max-height: 210px;
+    }
+}
+
 .container-projetos {
     background-color: #f5f5f5;
     padding: 60px 0;

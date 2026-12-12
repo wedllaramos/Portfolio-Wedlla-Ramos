@@ -63,3 +63,70 @@ if (cardsProjetos.length > 0) {
 
     cardsProjetos.forEach((card) => observadorProjetos.observe(card));
 }
+
+document.querySelectorAll('.card-estudo[data-certificados]').forEach((card) => {
+  const itens = card.querySelectorAll('.slider-item');
+  const btnPrev = card.querySelector('.slider-seta.prev');
+  const btnNext = card.querySelector('.slider-seta.next');
+  const btnFechar = card.querySelector('.btn-fechar-cert');
+  const dotsContainer = card.querySelector('.slider-dots');
+
+  let indiceAtual = 0;
+
+  itens.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = idx === 0 ? 'slider-dot ativo' : 'slider-dot';
+    dot.setAttribute('aria-label', `Ir para certificado ${idx + 1}`);
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
+      card.classList.add('fixado');
+      mostrarSlide(idx);
+    });
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = card.querySelectorAll('.slider-dot');
+
+  function mostrarSlide(novoIndice) {
+    indiceAtual = (novoIndice + itens.length) % itens.length;
+    itens.forEach((item, i) => item.classList.toggle('ativo', i === indiceAtual));
+    dots.forEach((dot, i) => dot.classList.toggle('ativo', i === indiceAtual));
+  }
+
+  card.addEventListener('mouseenter', () => {
+    card.classList.add('aberto');
+  });
+
+  card.addEventListener('mouseleave', () => {
+    if (!card.classList.contains('fixado')) {
+      card.classList.remove('aberto');
+    }
+  });
+
+  card.addEventListener('click', () => {
+    const estaFixado = card.classList.toggle('fixado');
+    if (estaFixado) {
+      card.classList.add('aberto');
+    } else {
+      card.classList.remove('aberto');
+    }
+  });
+
+  btnPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    card.classList.add('fixado');
+    mostrarSlide(indiceAtual - 1);
+  });
+
+  btnNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    card.classList.add('fixado');
+    mostrarSlide(indiceAtual + 1);
+  });
+
+  btnFechar.addEventListener('click', (e) => {
+    e.stopPropagation();
+    card.classList.remove('fixado', 'aberto');
+  });
+});
